@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Habitat — coming soon</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; background: #161514; }
+  .page {
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6vh 4vw;
+  }
+  .plan {
+    width: min(92vw, 1400px);
+    aspect-ratio: 3160 / 744;
+    background-color: #F3C1CC;
+    opacity: 0.7;
+    -webkit-mask: url(/NH/plan-landscape.png) center / contain no-repeat;
+    mask: url(/NH/plan-landscape.png) center / contain no-repeat;
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .plan {
+      width: min(70vw, 20vh);
+      aspect-ratio: 744 / 3160;
+      -webkit-mask-image: url(/NH/plan-portrait.png);
+      mask-image: url(/NH/plan-portrait.png);
+    }
+  }
+  /* Visitors who ask their device for more contrast see the chalk at full strength */
+  @media (prefers-contrast: more) {
+    .plan { opacity: 1; }
+  }
+  /* High-contrast modes (e.g. Windows): draw the plan in the system text color so it stays visible */
+  @media (forced-colors: active) {
+    .plan { forced-color-adjust: none; background-color: CanvasText; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><div class="plan" role="img" aria-label="Floor plan of the apartment"></div></main>
+</body>
+</html>
